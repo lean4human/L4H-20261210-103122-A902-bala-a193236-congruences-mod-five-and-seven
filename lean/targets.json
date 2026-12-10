@@ -24,6 +24,30 @@
           "value": "这两条同余式把定义级数中的三角数指数与其立方根倒数的系数在两个等差数列上的整除性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The source OFFSET starts at zero. The term j = 0 gives F constant term one, m = 0 gives a(0) = 1, and the first two progression indices at n = 0 are 4 and 5.",
+        "correspondence": {
+          "conclusion": "The target asserts a normalized root exists, that every such root has integral coefficients, and that those coefficients satisfy both divisibilities at every natural index.",
+          "correspondence": "Degree by degree, T_j at least j makes the finite Lean coefficient sum exact. The integer coefficient identity connects the original congruences to both Lean divisibility predicates.",
+          "definitions": "The finite sums give the exact coefficients of the triangular-exponent series F. The root A has constant term one, and a is the sequence of integer representatives of its ordinary coefficients.",
+          "hypotheses": "All series are formal over the rationals. Each A in the universal clause satisfies both the constant-one condition and the equation A cubed times the fixed F equals one.",
+          "reviewer": "site-review-bgBqEzRio-SJZm41ee5H0_FSQOMT9DR5K-E7vBZhf10",
+          "scope": "Both clauses of the A193236 conjectures are included at all natural indices. A193237 is a companion with a different defining series and a separate source statement.",
+          "source_statement": "OEIS A193236 internal revision 20 gives the defining function in NAME, its normalized expansion and reciprocal cube in EXAMPLE, and both congruences in the second FORMULA line."
+        },
+        "dependencies": "Target.lean imports Mathlib. The fixed TrureTuring result is a prior proof of the same proposition and supplies the separate Solution.lean citation.",
+        "domains": "The indices j, m and n are natural numbers. A and F are rational formal power series, while a maps natural degrees to integers.",
+        "evidence": {
+          "audit_sha256": "b6edd7a032f2abd9303d12ab44d6df35d6aec59bb31348879de1e45b49c7f60a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9154962ea34d95b92604b74cef124e1c6e013ba9804cb38c80ee9a1f4b3009de"
+        },
+        "nonvacuity": "An explicit existence conjunct requires an A meeting the normalization predicate, and the coefficient equality fixes the integer value at each degree for any such A.",
+        "preparer": "site-publication-c2f6a7b518fbc4bb76eee84cf2129ff36d7283d4",
+        "reviewer": "site-review-bgBqEzRio-SJZm41ee5H0_FSQOMT9DR5K-E7vBZhf10",
+        "source_sha256": "37ba8a798e8f7ab48cadaed1e1a6a4d442330545bfb65474051f3a9dff04a9d5",
+        "target_digest": "f7065d2c6edf6e36354e01a092e089889b7bc2d5454b4ef40d4031c45fe399e0"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "c2f6a7b518fbc4bb76eee84cf2129ff36d7283d4",
         "sha256": "37ba8a798e8f7ab48cadaed1e1a6a4d442330545bfb65474051f3a9dff04a9d5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7065d2c6edf6e36354e01a092e089889b7bc2d5454b4ef40d4031c45fe399e0"
     }
   }
