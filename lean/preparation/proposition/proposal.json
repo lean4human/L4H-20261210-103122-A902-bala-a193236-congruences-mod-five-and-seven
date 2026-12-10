@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $j$, put $T_j=j(j+1)/2$, and define the formal power series\n$$\nF(x)=\\sum_{j\\ge 0}(-3)^j(2j+1)x^{T_j}.\n$$",
+      "id": "defining-series",
+      "lean_fragment": "noncomputable def balaA193236Series : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ j ∈ Finset.range (m + 1),\n      if j * (j + 1) / 2 = m then\n        (-3 : ℚ) ^ j * ((2 * j + 1 : ℕ) : ℚ)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A normalized reciprocal cube root is a series $A(x)\\in\\mathbb Q[[x]]$ with $A(0)=1$ and $A(x)^3F(x)=1$.",
+      "id": "normalization",
+      "lean_fragment": "def balaA193236IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧ A ^ 3 * balaA193236Series = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a series exists. For every such $A$,",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, balaA193236IsGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $A$, the coefficients $a(m)=[x^m]A(x)$ are integers for all $m\\ge 0$",
+      "id": "integral-coefficients",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, balaA193236IsGF A →\n      ∃ a : ℕ → ℤ,\n        (∀ m : ℕ, PowerSeries.coeff m A = (a m : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala’s two congruences hold for every nonnegative integer $n$.\n$$\na(5n+4)\\equiv 0\\pmod 5",
+      "id": "modulo-five",
+      "lean_fragment": "∀ n : ℕ, (5 : ℤ) ∣ a (5 * n + 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(5n+4)\\equiv 0\\pmod 5,\\qquad a(7n+5)\\equiv 0\\pmod 7.",
+      "id": "modulo-seven",
+      "lean_fragment": "(7 : ℤ) ∣ a (7 * n + 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2f6a7b518fbc4bb76eee84cf2129ff36d7283d4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the rational formal series coefficient by coefficient, requires a normalized root to exist, and expresses integrality and both unbounded congruences for every normalized root.",
+      "credit": "Paul D. Hanna contributed OEIS A193236 in 2011. Peter Bala stated the two congruences on February 26, 2021 in the second FORMULA line and reported checks through n = 200. The full formal proof is due to TrureTuring.",
+      "motivation": "For the A193236 reciprocal cube root, Bala’s conjectures link the triangular support of the defining series to divisibility of its coefficients on two arithmetic progressions.",
+      "statement": "For each nonnegative integer $j$, put $T_j=j(j+1)/2$, and define the formal power series\n$$\nF(x)=\\sum_{j\\ge 0}(-3)^j(2j+1)x^{T_j}.\n$$\nA normalized reciprocal cube root is a series $A(x)\\in\\mathbb Q[[x]]$ with $A(0)=1$ and $A(x)^3F(x)=1$. Such a series exists. For every such $A$, the coefficients $a(m)=[x^m]A(x)$ are integers for all $m\\ge 0$, and Bala’s two congruences hold for every nonnegative integer $n$.\n$$\na(5n+4)\\equiv 0\\pmod 5,\\qquad a(7n+5)\\equiv 0\\pmod 7.\n$$",
+      "title": "Bala’s congruence conjectures modulo 5 and 7 for OEIS A193236"
+    },
+    "zh": {
+      "contribution": "Lean 逐项定义有理形式幂级数，断言归一化立方根倒数存在，并对任意满足条件的级数给出系数整性及对所有非负整数指标成立的两条同余式。",
+      "credit": "Paul D. Hanna 于 2011 年提交 OEIS A193236。Peter Bala 于 2021 年 2 月 26 日在第二条 FORMULA 中提出两条同余猜想，并报告检验至 n = 200。完整形式化证明由 TrureTuring 给出。",
+      "motivation": "这两条猜想把 OEIS A193236 定义级数的三角数指数与其归一化立方根倒数的系数在两条等差数列上的整除性联系起来。",
+      "statement": "对每个非负整数 $j$，令 $T_j=j(j+1)/2$，并定义形式幂级数\n$$\nF(x)=\\sum_{j\\ge 0}(-3)^j(2j+1)x^{T_j}.\n$$\n称满足 $A(0)=1$ 和 $A(x)^3F(x)=1$ 的 $A(x)\\in\\mathbb Q[[x]]$ 为归一化的立方根倒数。这样的级数存在。对每个这样的 $A$，所有 $m\\ge 0$ 对应的系数 $a(m)=[x^m]A(x)$ 都是整数，而且对每个非负整数 $n$，Bala 的两条同余式都成立。\n$$\na(5n+4)\\equiv 0\\pmod 5,\\qquad a(7n+5)\\equiv 0\\pmod 7.\n$$",
+      "title": "Bala 关于 OEIS A193236 的模 5 和模 7 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103122-A902-bala-a193236-congruences-mod-five-and-seven",
+  "review_scope": {
+    "boundary_cases": "The source OFFSET starts at zero. The term j = 0 gives F constant term one, m = 0 gives a(0) = 1, and the first two progression indices at n = 0 are 4 and 5.",
+    "correspondence": {
+      "conclusion": "The target asserts a normalized root exists, that every such root has integral coefficients, and that those coefficients satisfy both divisibilities at every natural index.",
+      "correspondence": "Degree by degree, T_j at least j makes the finite Lean coefficient sum exact. The integer coefficient identity connects the original congruences to both Lean divisibility predicates.",
+      "definitions": "The finite sums give the exact coefficients of the triangular-exponent series F. The root A has constant term one, and a is the sequence of integer representatives of its ordinary coefficients.",
+      "hypotheses": "All series are formal over the rationals. Each A in the universal clause satisfies both the constant-one condition and the equation A cubed times the fixed F equals one.",
+      "reviewer": "site-review-bgBqEzRio-SJZm41ee5H0_FSQOMT9DR5K-E7vBZhf10",
+      "scope": "Both clauses of the A193236 conjectures are included at all natural indices. A193237 is a companion with a different defining series and a separate source statement.",
+      "source_statement": "OEIS A193236 internal revision 20 gives the defining function in NAME, its normalized expansion and reciprocal cube in EXAMPLE, and both congruences in the second FORMULA line."
+    },
+    "dependencies": "Target.lean imports Mathlib. The fixed TrureTuring result is a prior proof of the same proposition and supplies the separate Solution.lean citation.",
+    "domains": "The indices j, m and n are natural numbers. A and F are rational formal power series, while a maps natural degrees to integers.",
+    "nonvacuity": "An explicit existence conjunct requires an A meeting the normalization predicate, and the coefficient equality fixes the integer value at each degree for any such A.",
+    "preparer": "site-publication-c2f6a7b518fbc4bb76eee84cf2129ff36d7283d4",
+    "reviewer": "site-review-bgBqEzRio-SJZm41ee5H0_FSQOMT9DR5K-E7vBZhf10",
+    "source_sha256": "37ba8a798e8f7ab48cadaed1e1a6a4d442330545bfb65474051f3a9dff04a9d5",
+    "target_digest": "f7065d2c6edf6e36354e01a092e089889b7bc2d5454b4ef40d4031c45fe399e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A193236/internal, revision #20 (September 22, 2025), second FORMULA (%F) line beginning “Conjectures: a(5*n+4)”, signed Peter Bala and dated February 26, 2021. NAME (%N) defines the generating function, EXAMPLE (%e) gives the normalized reciprocal cube relation, and OFFSET (%O) starts at 0.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna contributed OEIS A193236. Peter Bala proposed the two congruences on February 26, 2021. TrureTuring formally proved both, including existence of the normalized rational series and integrality of all its coefficients, in D5.S1.Recurrence.Residue.BalaA193236ModFiveSeven.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "c2f6a7b518fbc4bb76eee84cf2129ff36d7283d4",
+    "sha256": "37ba8a798e8f7ab48cadaed1e1a6a4d442330545bfb65474051f3a9dff04a9d5"
+  },
+  "source_digest": "37ba8a798e8f7ab48cadaed1e1a6a4d442330545bfb65474051f3a9dff04a9d5",
+  "sources": {
+    "README.md": {
+      "sha256": "37ba8a798e8f7ab48cadaed1e1a6a4d442330545bfb65474051f3a9dff04a9d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The series inside the reciprocal cube root in OEIS A193236.\nThe sum for degree m is finite because j(j+1)/2 = m implies j ≤ m. -/\nnoncomputable def balaA193236Series : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ j ∈ Finset.range (m + 1),\n      if j * (j + 1) / 2 = m then\n        (-3 : ℚ) ^ j * ((2 * j + 1 : ℕ) : ℚ)\n      else 0\n\n/-- The normalization A(0) = 1 together with A³ F = 1. -/\ndef balaA193236IsGF (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 1 ∧ A ^ 3 * balaA193236Series = 1\n\n/-- Existence, integrality and both congruences in OEIS A193236. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, balaA193236IsGF A) ∧\n    ∀ A : PowerSeries ℚ, balaA193236IsGF A →\n      ∃ a : ℕ → ℤ,\n        (∀ m : ℕ, PowerSeries.coeff m A = (a m : ℚ)) ∧\n          ∀ n : ℕ, (5 : ℤ) ∣ a (5 * n + 4) ∧ (7 : ℤ) ∣ a (7 * n + 5)\n",
+    "state": "preparing",
+    "target_digest": "f7065d2c6edf6e36354e01a092e089889b7bc2d5454b4ef40d4031c45fe399e0"
+  },
+  "target_id": "proposition"
+}

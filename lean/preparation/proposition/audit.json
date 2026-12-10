@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m = 0 the range consists of j = 0 with weight 1. If m is outside triangular support, every summand is zero.",
+      "clause": "defining-series",
+      "conclusion": "Every degree m gets precisely the sum of the source weights at T_j = m and zero contributions from all other indices.",
+      "definitions": "Lean constructs the rational formal power series by its coefficients. The condition j * (j + 1) / 2 = m selects degree m and the weight is (-3)^j times (2j+1).",
+      "dependencies": "The coefficient calculation uses Mathlib rational formal power series, finite sums, and the elementary bound j ≤ T_j.",
+      "hypotheses": "The index and triangular degree are natural numbers. The product j(j+1) is even, so natural division by two computes the triangular number exactly.",
+      "nonvacuity": "The degree-zero coefficient is 1 from the term with j = 0, giving the defining series a unit constant coefficient.",
+      "quantifiers": "The defining sum ranges over all natural j. In a coefficient of degree m only j at most m can contribute, since T_j is at least j.",
+      "scope_and_credit": "OEIS A193236 NAME and EXAMPLE specify these weights. Paul D. Hanna contributed the sequence and Peter Bala proposed its two congruences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition A(0) = 1 agrees with the leading term of OEIS EXAMPLE and makes A invertible in the formal power series ring.",
+      "clause": "normalization",
+      "conclusion": "The predicate is exactly the pair of branch and reciprocal-cube conditions in the README. OEIS EXAMPLE writes the equivalent identity 1/A(x)^3 = F(x).",
+      "definitions": "PowerSeries.constantCoeff is evaluation at zero in the formal sense. The product equation expresses the reciprocal cube root in the same series ring.",
+      "dependencies": "The predicate uses the rational series operations and the specific balaA193236Series definition for F.",
+      "hypotheses": "The branch condition sets the constant coefficient to one, and A cubed times the fixed A193236 series must equal the unit series.",
+      "nonvacuity": "The leading term of the defining series is one. The target also separately requires a witness satisfying this full predicate.",
+      "quantifiers": "The predicate takes an arbitrary rational formal power series A. Its conditions apply as a conjunction to that same series.",
+      "scope_and_credit": "The normalization is explicit in OEIS A193236 EXAMPLE. The separate companion sequence A193237 defines its own series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the two conditions are consistent with the displayed expansion because both A and F have constant term one.",
+      "clause": "existence",
+      "conclusion": "The target requires an actual normalized root witness, matching the explicit existence sentence in the frozen README.",
+      "definitions": "The witness must satisfy both normalization at zero and the series identity A^3 F = 1 for the A193236 series.",
+      "dependencies": "The obligation uses the fixed defining series and its normalization predicate. The existing upstream result proves this conjunct.",
+      "hypotheses": "Existence is asserted unconditionally for the fixed series, with its root conditions expressed inside the existential predicate.",
+      "nonvacuity": "The first conjunct prevents the universal coefficient statement from being satisfied solely because there is no admissible series.",
+      "quantifiers": "The first conjunct asserts existence of a rational formal power series A. The later universal quantifier ranges over all series satisfying the predicate.",
+      "scope_and_credit": "The frozen formalization states the existence implicit in the normalized OEIS generating function. The TrureTuring result includes existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality at m = 0 gives a(0) = 1 by normalization and injectivity of the integer-to-rational cast.",
+      "clause": "integral-coefficients",
+      "conclusion": "Each rational coefficient equals the image of an integer. That same integer sequence is used in the two divisibility conclusions.",
+      "definitions": "PowerSeries.coeff m A is the ordinary degree-m coefficient, and a m is cast from the integers into the rationals for comparison.",
+      "dependencies": "The statement uses the normalization predicate, ordinary formal coefficients and the integer embedding in the rational numbers.",
+      "hypotheses": "A satisfies the rational normalized reciprocal cube relation. Integral coefficients are an obligation on every such A.",
+      "nonvacuity": "The separate existence conjunct supplies at least one admissible A to which the universal integrality conclusion applies.",
+      "quantifiers": "For each admissible A a single sequence a of integers is chosen, and its coefficient equality is asserted at every natural m.",
+      "scope_and_credit": "Integrality makes the sequence interpretation of the OEIS congruences explicit. The fixed TrureTuring theorem supplies this part of the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case is n = 0 and uses a(4). The source reports checking through n = 200 and the natural quantifier has no upper limit.",
+      "clause": "modulo-five",
+      "conclusion": "The first half of the conjunction gives exactly 5 dividing a(5n+4) for all natural n, matching the first clause of the source conjectures.",
+      "definitions": "The argument 5 * n + 4 is the degree in the progression. Divisibility by the integer 5 expresses congruence to zero modulo five.",
+      "dependencies": "The clause depends on the A193236 normalizing equation and on the coefficient equality that fixes the value used in the progression.",
+      "hypotheses": "A satisfies the branch and product equations. The preceding equality identifies a with the coefficients of A at all degrees.",
+      "nonvacuity": "The target separately asserts a normalized A exists and binds its integer coefficient sequence before the divisibility statement.",
+      "quantifiers": "For every natural n and every admissible A, the first divisibility holds for the integer coefficient sequence associated with A.",
+      "scope_and_credit": "Peter Bala posed this as the first clause of the A193236 second FORMULA line on February 26, 2021. The fixed result proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 0 is a(5). Every subsequent natural n is included, with n = 200 only the endpoint of the source checks.",
+      "clause": "modulo-seven",
+      "conclusion": "The second conjunct at each n requires 7 to divide a(7n+5), which is the second clause of the OEIS A193236 conjectures.",
+      "definitions": "The degree 7 * n + 5 selects the coefficient progression from the second congruence. Integer divisibility by seven expresses the displayed residue zero.",
+      "dependencies": "The clause shares the defining A193236 series and integer coefficient identity with the first divisibility and uses modulus seven.",
+      "hypotheses": "The integer sequence a is the one tied to every coefficient of the normalized rational A193236 series in the preceding part of the target.",
+      "nonvacuity": "Existence of a normalized series is independently part of the target, and its coefficient representation gives an integer a(5) at the starting case.",
+      "quantifiers": "The second divisibility is under the same universal natural n quantifier for every A satisfying the normalization predicate.",
+      "scope_and_credit": "Peter Bala posed this as the second clause of the A193236 second FORMULA line on February 26, 2021. The fixed result proves it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9154962ea34d95b92604b74cef124e1c6e013ba9804cb38c80ee9a1f4b3009de",
+  "repository": "lean4human/L4H-20261210-103122-A902-bala-a193236-congruences-mod-five-and-seven",
+  "reviewer_operation": "site-review-bgBqEzRio-SJZm41ee5H0_FSQOMT9DR5K-E7vBZhf10",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A193236 NAME, EXAMPLE and OFFSET fix the series, branch and indexing. The frozen README makes existence and integrality explicit and carries both independently posed parts of the second FORMULA line, each at every nonnegative index. All six obligations are anchored in frozen source and Lean. The check through n = 200 is historical evidence. The A193237 companion uses a different generating function.",
+  "source_digest": "37ba8a798e8f7ab48cadaed1e1a6a4d442330545bfb65474051f3a9dff04a9d5",
+  "target_id": "proposition"
+}
